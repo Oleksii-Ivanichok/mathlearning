@@ -1,0 +1,134 @@
+{
+  "name": "learning",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/learning/src",
+  "tags": [],
+  "i18n": {
+    "sourceLocale": "en",
+    "locales": {
+      "ua": "apps/learning/src/locales/messages.ua.json"
+    }
+  },
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "localize": false,
+        "i18nMissingTranslation": "warning",
+        "outputPath": "dist/apps/learning",
+        "index": "apps/learning/src/index.html",
+        "main": "apps/learning/src/main.ts",
+        "polyfills": [
+          "zone.js"
+        ],
+        "tsConfig": "apps/learning/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": []
+        },
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/learning/public"
+          }
+        ],
+        "styles": [
+          "@angular/material/prebuilt-themes/indigo-pink.css",
+          "@sitedev/styles/styles.scss",
+          "apps/learning/src/styles.scss"
+        ],
+        "scripts": [],
+        "customWebpackConfig": {
+          "path": "apps/learning/webpack.config.ts"
+        }
+      },
+      "configurations": {
+        "ua": {
+          "localize": [
+            "ua"
+          ]
+        },
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "localize": ["ua"],
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "prod-ua": {
+          "localize": ["ua"],
+          "outputHashing": "all",
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ]
+        }
+
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:module-federation-dev-server",
+      "options": {
+        "port": 4200,
+        "publicHost": "http://localhost:4200"
+      },
+      "configurations": {
+        "local-dev": {
+          "buildTarget": "learning:build:development",
+          "proxyConfig": "apps/learning/proxy.local-dev.json"
+        },
+        "local-remote": {
+          "buildTarget": "learning:build:development",
+          "proxyConfig": "apps/learning/proxy.local-remote.json"
+
+        },
+        "ua": {
+          "buildTarget": "learning:build:prod-ua",
+          "proxyConfig": "apps/learning/proxy.prod.json"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "learning:build",
+        "outputPath": "apps/learning/src/locales"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+:host {
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 100%;
+  grid-template-columns: 400px 1fr;
+  gap: 2rem;
+}
+
+.exercise {
+  &__card {
+    height: 100%;
+  }
+
+  &__card-content {
+    overflow-y: auto;
+  }
+
+  &__form {
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  &__panel {
+    margin: 1rem 0;
+  }
+}
+
+.exercise-actions {
+  &__card {
+    margin-bottom: 1rem;
+  }
+
+  &__card-content {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+input[type="file"] {
+  display: none;
+}

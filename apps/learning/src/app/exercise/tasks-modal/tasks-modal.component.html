@@ -1,0 +1,102 @@
+<h2 mat-dialog-title i18n="@@taskListTitle">Task list</h2>
+<mat-form-field class="search-input">
+  <mat-label i18n="@@searchLabel">Search</mat-label>
+  <input
+    matInput
+    (keyup)="applyFilter($event)"
+    placeholder="Enter value"
+    i18n-placeholder="@@enterValuePlaceholder"
+    #input
+  />
+</mat-form-field>
+<div class="search-dropdowns-grid mr-20 ml-20">
+  @for (filter of searchFiltersList; track filter.name) {
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>
+        <span i18n="@@selectLabel">Select </span>{{ filter.name }}
+      </mat-label>
+      <mat-select
+        [disabled]="searchIndex < $index"
+        [value]="searchFilters[$index]?.selectedValue"
+        required
+        (selectionChange)="
+          getNextFilters($event.value, $index)
+        "
+      >
+        <mat-option i18n="@@clearOption">--Clear--</mat-option>
+        @for (option of searchFilters[$index]?.options; track option) {
+          <mat-option [value]="option">{{ option }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+</div>
+
+<mat-dialog-content>
+  <table mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef i18n="@@idHeader">ID</th>
+      <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="task">
+      <th mat-header-cell *matHeaderCellDef i18n="@@taskHeader">Task</th>
+      <td mat-cell *matCellDef="let element">{{ element.task }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="taskTitle">
+      <th mat-header-cell *matHeaderCellDef i18n="@@taskCodeHeader">Task Code</th>
+      <td mat-cell *matCellDef="let element">{{ element.taskTitle }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="load">
+      <th mat-header-cell *matHeaderCellDef i18n="@@loadHeader">Load</th>
+      <td mat-cell *matCellDef="let element">
+        <button
+          mat-icon-button
+          i18n-matTooltip="@@loadTaskTooltip"
+          matTooltip="Load task"
+          (click)="loadTask(element)"
+        >
+          <mat-icon>check</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef i18n="@@deleteHeader">Delete</th>
+      <td mat-cell *matCellDef="let element">
+        <button
+          mat-icon-button
+          i18n-matTooltip="@@deleteTaskTooltip"
+          matTooltip="Delete task"
+          (click)="deleteTask(element)"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      @if (input.value) {
+        <td class="mat-cell" colspan="4" i18n="@@noDataFilterMessage">
+          No data matching the filter "{{ input.value }}"
+        </td>
+      } @else {
+        <td class="mat-cell" colspan="4" i18n="@@noDataMessage">No data</td>
+      }
+    </tr>
+  </table>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                 showFirstLastButtons
+                 i18n-aria-label="@@selectPageAriaLabel"
+                 aria-label="Select page of task">
+  </mat-paginator>
+  <div class="spacer"></div>
+  <button mat-button mat-dialog-close i18n="@@closeButton">Close</button>
+</mat-dialog-actions>

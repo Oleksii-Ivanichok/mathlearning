@@ -1,0 +1,50 @@
+{
+  "/api/account": {
+    "target": "https://mathpar.ukma.edu.ua/learning-2024/account/api",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/account": ""
+    }
+  },
+  "/api/school": {
+    "target": "https://mathpar.ukma.edu.ua/learning-2024/school/api",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/school": ""
+    }
+  },
+  "/api/tasks": {
+    "target": "https://mathpar.ukma.edu.ua/learning-2024/tasks/api",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/tasks": ""
+    }
+  },
+  "/api/mathpar": {
+    "target": "https://mathpar.ukma.edu.ua/api",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/mathpar": ""
+    }
+  },
+  "/api/servlet": {
+    "target": "https://mathpar.ukma.edu.ua/servlet",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/servlet": ""
+    }
+  },
+  "/api/files": {
+    "target": "https://mathpar.ukma.edu.ua/api/files",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/files": ""
+    }
+  }
+}

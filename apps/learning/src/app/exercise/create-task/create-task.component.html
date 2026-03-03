@@ -1,0 +1,57 @@
+<h2 mat-dialog-title i18n="@@createTaskDialogTitle">Create Task</h2>
+<mat-dialog-content>
+  <form>
+    <mat-form-field class="full-width">
+      <mat-label i18n="@@taskNameLabel">Task Name</mat-label>
+      <input [formControl]="taskForm.controls['taskName']" matInput required />
+    </mat-form-field>
+
+    <div class="search-dropdowns-grid">
+      @for (filter of searchFiltersList; track filter.name) {
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>
+            <span i18n="@@enterLabel">Enter </span>{{ filter.name }}
+          </mat-label>
+          @if (searchFilters.length) {
+            <input
+              matInput
+              [ngModelOptions]="{ standalone: true }"
+              [(ngModel)]="searchFilters[$index].selectedValue"
+              required
+              [matAutocomplete]="auto"
+            />
+          } @else {
+            <input
+              matInput
+              required
+            />
+          }
+          <mat-autocomplete
+            #auto="matAutocomplete"
+          >
+            @for (option of searchFilters[$index]?.options; track option) {
+              <mat-option [value]="option">{{ option }}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      }
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close i18n="@@closeButton">Close</button>
+  <button
+    color="primary"
+    mat-flat-button
+    [mat-dialog-close]="{
+      taskTitle: getTaskCode(),
+      task: taskForm.value.taskName,
+    }"
+    [disabled]="!taskForm.valid || !paramsFilled()"
+    i18n="@@createButton"
+  >
+    Create
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,34 @@
+<form [formGroup]="form">
+  @if (latex && isView) {
+    <div class="section__mathjax" [mathjax]="mathjax" (click)="isView = !isView"></div>
+  } @else {
+    <mat-form-field class="section__field">
+      <mat-label>MathPar</mat-label>
+      <textarea
+        #input
+        matInput
+        cdkTextareaAutosize
+        cdkAutosizeMinRows="2"
+        placeholder="tip"
+        formControlName="definition"
+        (focus)="setActiveInput()"
+      ></textarea>
+      @if (output) {
+        <mat-hint>{{ output }}</mat-hint>
+      }
+    </mat-form-field>
+  }
+</form>
+@if (isPlot) {
+  <mat-expansion-panel class="exercise__panel" [expanded]="true">
+    <mat-expansion-panel-header class="exercise__header">
+      <mat-panel-title>
+        Графік
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    @if (!isRefresh) {
+      <app-graphics [task]="definition" />
+    }
+  </mat-expansion-panel>
+}
+<mat-divider class="section__divider" />

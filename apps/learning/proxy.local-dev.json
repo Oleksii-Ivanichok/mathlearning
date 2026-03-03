@@ -1,0 +1,44 @@
+{
+  "/api/account": {
+    "target": "http://localhost:8090/api",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/account": "" }
+  },
+  "/api/school": {
+    "target": "http://localhost:8091/api",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/school": "" }
+  },
+  "/api/tasks": {
+    "target": "http://localhost:8092/",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/tasks": "" }
+  },
+  "/api/mathpar": {
+    "target": "https://mathpar.ukma.edu.ua/api",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/mathpar": ""
+    }
+  },
+  "/api/servlet": {
+    "target": "https://mathpar.ukma.edu.ua/servlet",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/servlet": ""
+    }
+  },
+  "/api/files": {
+    "target": "https://mathpar.ukma.edu.ua/api/files",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/files": ""
+    }
+  }
+}

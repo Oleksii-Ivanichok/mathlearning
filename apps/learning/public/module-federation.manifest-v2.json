@@ -1,0 +1,8 @@
+{
+  "react": {
+    "graphics": "http://localhost:4201"
+  },
+  "angular": {
+    "mathpar": "http://localhost:4202"
+  }
+}

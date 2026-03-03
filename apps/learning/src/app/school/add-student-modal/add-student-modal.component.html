@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>Create Student Account</h2>
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field class="full-width">
+      <mat-label>Student full name</mat-label>
+      <input formControlName="fullName" matInput required />
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Email</mat-label>
+      <input formControlName="email" matInput required />
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Пароль</mat-label>
+      <input matInput
+             [type]="isPasswordHidden ? 'password' : 'text'"
+             placeholder="************"
+             formControlName="password"
+             required>
+      <mat-icon matPrefix>lock</mat-icon>
+        <button type="button"
+                matSuffix
+                mat-icon-button
+                aria-label="Show password"
+                [disabled]="form.disabled"
+                (mouseenter)="isPasswordHidden = false"
+                (mouseleave)="isPasswordHidden = true"
+        >
+          <mat-icon>{{ isPasswordHidden ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+  <button
+    color="primary"
+    mat-flat-button
+    [mat-dialog-close]="form.value"
+    [disabled]="!form.valid"
+  >
+    Create
+  </button>
+</mat-dialog-actions>

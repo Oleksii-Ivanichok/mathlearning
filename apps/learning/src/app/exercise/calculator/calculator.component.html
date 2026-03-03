@@ -1,0 +1,66 @@
+<form class="calculator__form" [formGroup]="form()">
+  <h3 i18n="@@taskTitle">Task</h3>
+  <app-section
+    [form]="condition()"
+  />
+  @if (isChecked) {
+    @if (isCorrect) {
+      <span i18n="@@answerCorrect">Your answer is correct!</span>
+    } @else {
+      <span i18n="@@answerIncorrect">Your answer is incorrect!</span>
+    }
+  }
+
+  <h3 i18n="@@solutionTitle">Solution</h3>
+  @for (solution of solutions.controls; track solution; let index = $index) {
+    <app-section
+      [index]="index"
+      [form]="solution"
+    />
+  }
+
+  <button mat-icon-button
+          i18n-matTooltip="@@runTooltip"
+          matTooltip="Run"
+          (click)="run()"
+  >
+    <mat-icon class="material-icons-outlined">play_arrow</mat-icon>
+  </button>
+  <button mat-icon-button
+          i18n-matTooltip="@@runWithCheckTooltip"
+          matTooltip="Run with check"
+          (click)="run(true)"
+  >
+    <mat-icon>play_arrow</mat-icon>
+  </button>
+  <button mat-icon-button
+          i18n-matTooltip="@@giveUpTooltip"
+          matTooltip="Give up"
+          (click)="run(true, true)"
+  >
+    <mat-icon>stop</mat-icon>
+  </button>
+  @if (isExercise()) {
+    <button mat-icon-button
+            i18n-matTooltip="@@addInputFieldTooltip"
+            matTooltip="Add input field"
+            (click)="onAddSolution()"
+    >
+      <mat-icon>add</mat-icon>
+    </button>
+    <button mat-icon-button
+            i18n-matTooltip="@@removeInputFieldTooltip"
+            matTooltip="Remove input field"
+            (click)="onRemoveSolution()"
+    >
+      <mat-icon>remove</mat-icon>
+    </button>
+  }
+  <button mat-icon-button
+          i18n-matTooltip="@@cleanInputFieldTooltip"
+          matTooltip="Clean input field"
+          (click)="onCleanSolution()"
+  >
+    <mat-icon>delete</mat-icon>
+  </button>
+</form>

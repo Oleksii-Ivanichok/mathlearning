@@ -1,0 +1,72 @@
+<mat-toolbar class="shell__toolbar" color="secondary">
+  <button mat-icon-button aria-label="Menu icon" (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <h1>MathLearning</h1>
+  <button mat-button
+          aria-label="Account menu"
+          [matMenuTriggerFor]="accountMenu"
+  >
+    {{authService.account()?.fullName}}
+    <mat-icon iconPositionEnd>account_circle</mat-icon>
+  </button>
+  <mat-menu #accountMenu="matMenu">
+    <button mat-menu-item routerLink="account">Налаштування</button>
+    <button mat-menu-item (click)="authService.logout()">Вийти</button>
+  </mat-menu>
+
+  <span class="spacer"></span>
+
+  <mat-form-field
+  [subscriptSizing]="'dynamic'">
+    <mat-label i18n="@@languageLabel">Language</mat-label>
+    <mat-select [(value)]="language">
+      <mat-option value="en">English</mat-option>
+      <mat-option value="ua">Українська</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+</mat-toolbar>
+<mat-sidenav-container autosize="true">
+  <mat-sidenav
+    [ngClass]="!isCollapsed ? 'expanded' : ''"
+    [mode]="isMobile ? 'over' : 'side'"
+    [opened]="isMobile ? 'false' : 'true'"
+  >
+    <mat-nav-list>
+      <a mat-list-item [routerLink]="['/']">
+        <span class="entry">
+          <mat-icon>home</mat-icon>
+          <span *ngIf="!isCollapsed">Dashboard</span>
+        </span>
+      </a>
+      <a mat-list-item [routerLink]="['/task']">
+        <span class="entry">
+          <mat-icon>task</mat-icon>
+          <span *ngIf="!isCollapsed">Task</span>
+        </span>
+      </a>
+<!--      <a mat-list-item [routerLink]="['/exercise']">-->
+<!--        <span class="entry">-->
+<!--          <mat-icon>assignment</mat-icon>-->
+<!--          <span *ngIf="!isCollapsed">Exercise</span>-->
+<!--        </span>-->
+<!--      </a>-->
+      <a mat-list-item [routerLink]="['/school']">
+        <span class="entry">
+          <mat-icon>school</mat-icon>
+          <span *ngIf="!isCollapsed">School</span>
+        </span>
+      </a>
+      <a mat-list-item [routerLink]="['/education-plans']">
+        <span class="entry">
+          <mat-icon>calendar_month</mat-icon>
+          <span *ngIf="!isCollapsed">Education plans</span>
+        </span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

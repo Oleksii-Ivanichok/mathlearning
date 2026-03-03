@@ -1,0 +1,4 @@
+<button mat-stroked-button [matTooltip]="description!"
+        (click)="inputEmitterService.expression$.next({expression, moveBack})">
+  <span [mathjax]="title"></span>
+</button>

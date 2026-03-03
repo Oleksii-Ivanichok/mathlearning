@@ -1,0 +1,15 @@
+.auth {
+  &__form {
+    padding: 2rem 0;
+  }
+
+  &__field {
+    width: 100%;
+  }
+
+  &__actions {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,14 @@
+:host {
+  //padding: 2rem 0;
+}
+
+.calculator {
+  &__actions {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+  }
+  &__field {
+    width: 100%;
+  }
+}

@@ -1,0 +1,40 @@
+<form class="auth__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-form-field class="auth__field">
+    <mat-label class="auth__field-label">Електронна пошта</mat-label>
+    <input matInput
+           class="auth__field-input"
+           type="email"
+           placeholder="example@example.com"
+           formControlName="email"
+           required>
+    <mat-icon matPrefix>email</mat-icon>
+    @if (email.hasError('email') && !email.hasError('required')) {
+      <mat-error>Будь ласка, введіть дійсну адресу електронної пошти</mat-error>
+    }
+    @if (email.hasError('required')) {
+      <mat-error>Електронна пошта <strong>обов'язкова</strong></mat-error>
+    }
+  </mat-form-field>
+  <div class="auth__actions">
+    <button
+      type="button"
+      mat-button
+      [disabled]="form.disabled"
+      (click)="onRestore()"
+    >
+      Згадали пароль?
+    </button>
+    <button type="submit"
+            mat-flat-button
+            color="primary"
+            [disabled]="form.invalid || form.disabled"
+    >
+      Відновити пароль
+      @if (form.enabled){
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      } @else {
+        <mat-spinner class="mat-icon" diameter="18" iconPositionEnd></mat-spinner>
+      }
+    </button>
+  </div>
+</form>

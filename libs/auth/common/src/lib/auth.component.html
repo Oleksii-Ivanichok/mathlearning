@@ -1,0 +1,34 @@
+<mat-card class="auth__card">
+  <mat-card-header class="auth__card-header">
+    <mat-card-title class="auth__card-title">MathLearning</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="auth__card-content" *ngLet="processService.status() as status">
+    <mat-tab-group class="auth__tab-group" (selectedTabChange)="isRestoreMode = false">
+      <mat-tab label="Увійти" [disabled]="status === processStatus.Processing">
+        <ng-template matTabContent>
+          @if (isRestoreMode) {
+            <lib-auth-restore
+              [status]="status"
+              (restore)="restore($event)"
+              (changeMode)="isRestoreMode = false"
+            ></lib-auth-restore>
+          } @else {
+            <lib-auth-login
+              [status]="status"
+              (login)="login($event)"
+              (changeMode)="isRestoreMode = true"
+            ></lib-auth-login>
+          }
+        </ng-template>
+      </mat-tab>
+      <mat-tab label="Зареєструватися" [disabled]="status === processStatus.Processing">
+        <ng-template matTabContent>
+          <lib-auth-signup
+            [status]="status"
+            (signup)="signup($event)"
+          ></lib-auth-signup>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card-content>
+</mat-card>

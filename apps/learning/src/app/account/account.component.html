@@ -1,0 +1,23 @@
+<ng-container *ngLet="processService.status() as status">
+  <ng-container *ngIf="myProfile$ | async as myProfile">
+    <app-label-value
+      i18n-label="@@accountIdLabel"
+      label="Account Id: "
+      [value]="myProfile.accountId"
+    ></app-label-value>
+    <app-label-value
+      i18n-label="@@accountNameLabel"
+      label="Account Role: "
+      [value]="myProfile.role"
+    ></app-label-value>
+  </ng-container>
+
+  <app-change-password
+    [status]="status"
+    (changePassword)="changePassword($event)"
+  ></app-change-password>
+  <app-delete-account
+    [status]="status"
+    (deleteAccount)="deleteAccount()"
+  ></app-delete-account>
+</ng-container>

@@ -1,0 +1,28 @@
+@for (toolbox of toolboxes; track toolbox) {
+  <mat-expansion-panel class="toolbox__panel">
+    <mat-expansion-panel-header class="toolbox__header">
+      <mat-panel-title>
+        {{ toolbox.title }}
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="toolbox__content">
+      @if (toolbox.buttons?.length) {
+        <div class="toolbox__buttons">
+          @for (button of toolbox.buttons; track button) {
+            <button
+              mat-stroked-button
+              [matTooltip]="button.description"
+              (click)="click(button.expression, button.moveBack)">
+              <span [mathjax]="button.title"></span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (toolbox.children?.length) {
+        <app-toolbox [toolboxes]="toolbox.children"></app-toolbox>
+      }
+    </div>
+  </mat-expansion-panel>
+}

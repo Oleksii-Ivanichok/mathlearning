@@ -1,0 +1,101 @@
+<form class="auth__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-form-field class="auth__field">
+    <mat-label class="auth__field-label">Електронна пошта</mat-label>
+    <input matInput
+           class="auth__field-input"
+           type="email"
+           placeholder="example@example.com"
+           formControlName="email"
+           required>
+    <mat-icon matPrefix>email</mat-icon>
+    @if (email.hasError('email') && !email.hasError('required')) {
+      <mat-error>Будь ласка, введіть дійсну адресу електронної пошти</mat-error>
+    }
+    @if (email.hasError('taken')) {
+      <mat-error>Електронна пошта недоступна</mat-error>
+    }
+    @if (email.hasError('required')) {
+      <mat-error>Електронна пошта <strong>обов'язкова</strong></mat-error>
+    }
+    @if (email.pending) {
+      <button matSuffix
+              mat-icon-button
+              disabled
+              aria-label="Check Email"
+      >
+        <mat-spinner diameter="24"></mat-spinner>
+      </button>
+    }
+  </mat-form-field>
+  <mat-form-field class="auth__field">
+    <mat-label class="auth__field-label">Імя користувача</mat-label>
+    <input matInput
+           class="auth__field-input"
+           type="input"
+           placeholder="Іван Іванович Іванов"
+           formControlName="fullName"
+           required>
+    <mat-icon matPrefix>account_circle</mat-icon>
+    @if (fullName.hasError('required')) {
+      <mat-error>Імя користувача <strong>обов'язкове</strong></mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field class="auth__field">
+    <mat-label class="auth__field-label">Пароль</mat-label>
+    <input matInput
+           class="auth__field-input"
+           [type]="isPasswordHidden ? 'password' : 'text'"
+           placeholder="************"
+           formControlName="password"
+           required>
+    <mat-icon matPrefix>lock</mat-icon>
+    @if (password.hasError('required')) {
+      <mat-error>Пароль <strong>обов'язковий</strong></mat-error>
+    }
+    @if (password.hasError('minlength')) {
+      <mat-error>Пароль повинен мати довжину не менше <strong>8</strong> символів</mat-error>
+    }
+    @if (password.dirty) {
+      <button type="button"
+              matSuffix
+              mat-icon-button
+              aria-label="Show password"
+              (mouseenter)="isPasswordHidden = false"
+              (mouseleave)="isPasswordHidden = true"
+      >
+        <mat-icon>{{ isPasswordHidden ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+  <mat-form-field class="auth__field">
+    <mat-label class="auth__field-label">Підтвердіть пароль</mat-label>
+    <input matInput
+           class="auth__field-input"
+           [errorStateMatcher]="passwordMatcher"
+           type="password"
+           placeholder="************"
+           formControlName="confirmPassword"
+           required>
+    <mat-icon matPrefix>lock</mat-icon>
+    @if (confirmPassword.hasError('required')) {
+      <mat-error>Підтвердження паролю <strong>обов'язкове</strong></mat-error>
+    }
+    @if (form.hasError('passwordMatch')) {
+      <mat-error>Паролі не співпадають</mat-error>
+    }
+  </mat-form-field>
+  <div class="auth__actions">
+    <button type="submit"
+            mat-flat-button
+            color="primary"
+            [disabled]="form.invalid || form.disabled"
+    >
+      Зареєструватися
+      @if (form.enabled) {
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      } @else {
+        <mat-spinner class="mat-icon" diameter="18" iconPositionEnd></mat-spinner>
+      }
+    </button>
+  </div>
+</form>

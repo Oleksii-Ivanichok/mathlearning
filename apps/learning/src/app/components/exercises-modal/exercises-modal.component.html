@@ -1,0 +1,102 @@
+<h2 mat-dialog-title>Select Exercises</h2>
+<mat-form-field class="search-input">
+  <mat-label>Search</mat-label>
+  <input
+    matInput
+    (keyup)="applyFilter($event)"
+    placeholder="Enter value"
+  />
+</mat-form-field>
+<mat-dialog-content>
+  <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef>Description</th>
+      <td mat-cell *matCellDef="let element">{{ element.description }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="maxNumberOfAttempts">
+      <th mat-header-cell *matHeaderCellDef>Max number of attempts</th>
+      <td mat-cell *matCellDef="let element">{{ element.maxNumberOfAttempts }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="timeLimitSeconds">
+      <th mat-header-cell *matHeaderCellDef>Time limit seconds</th>
+      <td mat-cell *matCellDef="let element">{{ element.timeLimitSeconds }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="canSeeTasksResultsBeforeComplete">
+      <th mat-header-cell *matHeaderCellDef>Can see tasks results before complete</th>
+      <td mat-cell *matCellDef="let element">{{ element.canSeeTasksResultsBeforeComplete }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="maxGrade">
+      <th mat-header-cell *matHeaderCellDef>Max grade</th>
+      <td mat-cell *matCellDef="let element">{{ element.maxGrade }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="select">
+      <th mat-header-cell *matHeaderCellDef>Select</th>
+      <td mat-cell *matCellDef="let element">
+        <mat-checkbox
+          [checked]="element.selected"
+          (change)="toggleSelection(element, $event.checked)"
+        ></mat-checkbox>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="edit">
+      <th mat-header-cell *matHeaderCellDef>Edit</th>
+      <td mat-cell *matCellDef="let element">
+        <button
+          mat-icon-button
+          matTooltip="Edit exercise"
+          (click)="editExercise(element)"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef>Delete</th>
+      <td mat-cell *matCellDef="let element">
+        <button
+          mat-icon-button
+          matTooltip="Delete exercise"
+          (click)="deleteExercise(element)"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="4">0 Exercise</td>
+    </tr>
+  </table>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                 showFirstLastButtons
+                 aria-label="Select page of task">
+  </mat-paginator>
+  <div class="spacer"></div>
+  <button mat-button mat-dialog-close>Close</button>
+  <button
+    color="primary"
+    mat-flat-button
+    [mat-dialog-close]="selectedExercises"
+  >
+    Done
+  </button>
+</mat-dialog-actions>

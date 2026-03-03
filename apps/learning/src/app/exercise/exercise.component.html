@@ -1,0 +1,135 @@
+<mat-card class="exercise__card">
+  <mat-card-header class="exercise__card-header">
+    <mat-card-title i18n="@@instrumentsTitle" class="exercise__card-title"
+      >Instruments
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="exercise__card-content">
+    <app-toolbox class="exercise__toolbox" />
+  </mat-card-content>
+  <mat-card-header class="exercise__card-header">
+    <mat-card-title i18n="@@tasksDBTitle" class="exercise__card-title"
+      >Tasks DB
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="exercise__card-content">
+    <button (click)="loadTask()" mat-flat-button i18n="@@selectTaskButton">
+      Select Task
+    </button>
+    <button
+      (click)="createTask()"
+      mat-flat-button
+      color="primary"
+      i18n="@@createTaskButton"
+    >
+      Create Task
+    </button>
+  </mat-card-content>
+</mat-card>
+
+<div>
+  <mat-card class="exercise-actions__card">
+    <mat-card-content class="exercise-actions__card-content">
+      <div>
+        <h1>{{ taskTitle }}</h1>
+      </div>
+      <div>
+        <button
+          mat-icon-button
+          matTooltip="Delete task section"
+          i18n-matTooltip="@@deleteTaskSectionTooltip"
+          (click)="removeTask()"
+        >
+          <mat-icon>remove</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          matTooltip="Add new task section"
+          i18n-matTooltip="@@addNewTaskSectionTooltip"
+          (click)="addTask({ type: taskType.Input, index: activeTask + 1 })"
+        >
+          <mat-icon>add</mat-icon>
+        </button>
+        @let saveToDatabase = 'Save to database';
+        @let createTaskToSaveToDatabase = 'Create task to save to database';
+        <button
+          mat-icon-button
+          [matTooltip]="
+            taskId ? saveToDatabase : createTaskToSaveToDatabase
+          "
+          (click)="save()"
+          [disabled]="!taskId"
+        >
+          <mat-icon>save</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          matTooltip="Upload from computer"
+          i18n-matTooltip="@@uploadFromComputerTooltip"
+          (click)="fileUpload.click()"
+        >
+          <mat-icon>upload</mat-icon>
+        </button>
+        <input
+          #fileUpload
+          type="file"
+          id="file-upload"
+          (change)="onFileChange($event)"
+          accept=".txt"
+        />
+        <button
+          mat-icon-button
+          matTooltip="Download to computer"
+          i18n-matTooltip="@@downloadToComputerTooltip"
+          (click)="download()"
+        >
+          <mat-icon>download</mat-icon>
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <form class="exercise__form">
+    @for (task of tasks.controls; track task; let index = $index) {
+      <mat-expansion-panel
+        class="exercise__panel"
+        (click)="setActiveTask(index)"
+      >
+        <mat-expansion-panel-header class="exercise__header">
+          <mat-panel-title>
+            {{ task.controls.definition.value?.substring(0, 15) }}
+            <span
+              *ngIf="!task.controls.definition.value"
+              i18n="@@defaultTaskTitle"
+              >Task</span
+            >
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        @switch (task.controls.type.value) {
+          @case (taskType.Input) {
+            <app-calculator
+              [form]="task"
+              [studentMod]="studentMod.value"
+              (addSolution)="
+                addSolution(
+                  task.controls.solutions,
+                  activeSectionService.index() + 1
+                )
+              "
+              (removeSolution)="
+                removeSolution(
+                  task.controls.solutions,
+                  activeSectionService.index()
+                )
+              "
+              (cleanSolution)="cleanSolution(activeSectionService.control()!)"
+            />
+          }
+          @case (taskType.YesNo) {}
+          @case (taskType.MultipleChoice) {}
+          @default {}
+        }
+      </mat-expansion-panel>
+    }
+  </form>
+</div>

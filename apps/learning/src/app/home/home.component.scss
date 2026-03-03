@@ -1,0 +1,11 @@
+:host {
+  display: flex;
+  justify-content: center;
+}
+
+.auth {
+  &__card {
+    margin: 100px 0;
+    width: 600px;
+  }
+}

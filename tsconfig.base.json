@@ -1,0 +1,43 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@sitedev/api/account": ["libs/api/account/src/index.ts"],
+      "@sitedev/api/exercise": ["libs/api/exercise/src/index.ts"],
+      "@sitedev/api/lecture": ["libs/api/lecture/src/index.ts"],
+      "@sitedev/api/mathpar": ["libs/api/mathpar/src/index.ts"],
+      "@sitedev/api/plan": ["libs/api/plan/src/index.ts"],
+      "@sitedev/api/profile": ["libs/api/profile/src/index.ts"],
+      "@sitedev/api/school": ["libs/api/school/src/index.ts"],
+      "@sitedev/api/task": ["libs/api/task/src/index.ts"],
+      "@sitedev/api/tasks": ["libs/api/tasks/src/index.ts"],
+      "@sitedev/api/tasks-db": ["libs/api/tasks-db/src/index.ts"],
+      "@sitedev/auth/common": ["libs/auth/common/src/index.ts"],
+      "@sitedev/auth/core": ["libs/auth/core/src/index.ts"],
+      "@sitedev/common/cdk": ["libs/common/cdk/src/index.ts"],
+      "@sitedev/core/environments": ["libs/core/environments/src/index.ts"],
+      "@sitedev/core/guards": ["libs/core/guards/src/index.ts"],
+      "@sitedev/core/interceptors": ["libs/core/interceptors/src/index.ts"],
+      "@sitedev/styles": ["libs/styles/src/index.ts"],
+      "graphics/*": ["apps/graphics/src/*"],
+      "graphics/Module": ["apps/graphics/src/remote-entry.js"],
+      "learning/*": ["apps/learning/src/*"],
+      "mathpar/*": ["apps/mathpar/src/*"],
+      "mathpar/Routes": ["apps/mathpar/src/app/remote-entry/entry.routes.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

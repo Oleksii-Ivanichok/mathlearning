@@ -1,0 +1,26 @@
+<mat-card class="delete-account__card">
+  <mat-card-header class="delete-account__card-header">
+    <mat-card-title class="delete-account__card-title">Видалити аккаунт</mat-card-title>
+    <mat-card-subtitle class="delete-account__card-subtitle">Видалення аккаунта є безповоротною дією. Після видалення вашого аккаунта всі ваші дані будуть безповоротно
+      втрачені, і їх не можна буде відновити.</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content class="delete-account__card-content">
+    <form class="delete-account__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-checkbox formControlName="confirm">Я розумію, що ця дія є безповоротною</mat-checkbox>
+      <div class="delete-account__actions">
+        <button type="submit"
+                mat-flat-button
+                color="warn"
+                [disabled]="form.invalid || form.disabled"
+        >
+          Видалити аккаунт
+          @if (form.enabled) {
+            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+          } @else {
+            <mat-spinner class="mat-icon" diameter="18" iconPositionEnd></mat-spinner>
+          }
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
